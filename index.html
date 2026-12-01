@@ -8,23 +8,25 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'],
+            sans: ['Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'],
+            display: ['Space Grotesk', 'Pretendard Variable', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
           },
           colors: {
             studio: {
-              bg: '#0b0c0f',
-              panel: '#13151b',
-              card: '#1a1d26',
-              hover: '#222633',
-              border: 'rgba(255,255,255,0.08)',
+              bg: '#0a0b0e',
+              panel: '#12141a',
+              card: '#181b23',
+              hover: '#202430',
+              border: 'rgba(255,255,255,0.09)',
               amber: '#f59e0b',
               crimson: '#ef4444',
             }
@@ -35,11 +37,13 @@
   </script>
   <style>
     * { box-sizing: border-box; }
+    html { font-size: 16px; }
     body {
-      background-color: #0b0c0f;
+      background-color: #0a0b0e;
       color: #f3f4f6;
-      font-family: 'Inter', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       overflow-x: hidden;
+      letter-spacing: -0.01em;
     }
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -89,7 +93,7 @@
             <i data-lucide="audio-waveform" class="w-4 h-4 text-black"></i>
           </div>
           <div class="truncate">
-            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-none">AMP ROOM</h1>
+            <h1 class="font-display text-base sm:text-lg font-bold tracking-tight text-white leading-none">AMP ROOM</h1>
             <p class="text-[11px] text-gray-400 hidden sm:block mt-0.5">락밴드 작곡 &amp; 협업 워크스페이스</p>
           </div>
         </div>
@@ -187,7 +191,7 @@
               <span id="song-meta-pills" class="text-xs font-mono text-gray-400">138 BPM · E Minor</span>
             </div>
             <!-- View Title -->
-            <h2 id="song-title-view" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white truncate">Midnight Overdrive</h2>
+            <h2 id="song-title-view" class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white truncate">Midnight Overdrive</h2>
             <!-- Admin Edit Title & Meta (Hidden in Member Mode) -->
             <div id="song-title-edit-wrap" class="hidden grid grid-cols-2 sm:grid-cols-12 gap-2 pt-1">
               <div class="col-span-1 sm:col-span-2 flex items-center bg-studio-card border border-amber-500/40 rounded-lg px-2">
@@ -430,14 +434,14 @@
             <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
               <div class="flex items-center gap-2">
                 <i data-lucide="file-text" class="w-4 h-4 text-amber-400"></i>
-                <h3 class="text-sm font-bold text-white">곡 설명 &amp; 편곡 디렉션</h3>
+                <h3 class="text-base sm:text-lg font-bold text-white">곡 설명 &amp; 편곡 디렉션</h3>
               </div>
               <span id="desc-edit-badge" class="hidden px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300">편집 가능</span>
             </div>
             <!-- View Mode -->
-            <div id="song-desc-view" class="text-sm text-gray-300 leading-relaxed whitespace-pre-wrap flex-1 min-h-[220px]"></div>
+            <div id="song-desc-view" class="text-[15px] sm:text-base text-gray-200 leading-7 whitespace-pre-wrap flex-1 min-h-[220px]"></div>
             <!-- Admin Edit Mode -->
-            <textarea id="edit-song-desc" rows="10" placeholder="곡의 콘셉트, 코드 진행, 악기별 디렉션, 레퍼런스 등을 자유롭게 작성하세요..." class="hidden w-full flex-1 min-h-[220px] bg-studio-bg border border-amber-500/40 rounded-xl p-3.5 text-sm text-gray-100 leading-relaxed focus:outline-none focus:border-amber-400 resize-y"></textarea>
+            <textarea id="edit-song-desc" rows="10" placeholder="곡의 콘셉트, 코드 진행, 악기별 디렉션, 레퍼런스 등을 자유롭게 작성하세요..." class="hidden w-full flex-1 min-h-[220px] bg-studio-bg border border-amber-500/40 rounded-xl p-4 text-[15px] text-gray-100 leading-7 focus:outline-none focus:border-amber-400 resize-y"></textarea>
           </div>
 
           <!-- Right Card: Lyrics (가사) -->
@@ -445,7 +449,7 @@
             <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
               <div class="flex items-center gap-2">
                 <i data-lucide="mic-2" class="w-4 h-4 text-rose-400"></i>
-                <h3 class="text-sm font-bold text-white">가사 (Lyrics)</h3>
+                <h3 class="text-base sm:text-lg font-bold text-white">가사 (Lyrics)</h3>
               </div>
               <div class="flex items-center gap-1.5">
                 <span id="lyrics-edit-badge" class="hidden px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300">편집 가능</span>
@@ -456,9 +460,93 @@
               </div>
             </div>
             <!-- View Mode -->
-            <div id="song-lyrics-view" class="text-sm text-gray-200 leading-7 whitespace-pre-wrap flex-1 min-h-[220px] font-sans"></div>
+            <div id="song-lyrics-view" class="text-[15px] sm:text-base text-gray-100 leading-8 whitespace-pre-wrap flex-1 min-h-[220px] font-sans"></div>
             <!-- Admin Edit Mode -->
-            <textarea id="edit-song-lyrics" rows="10" placeholder="[Verse 1]&#10;가사를 입력하세요...&#10;&#10;[Chorus]&#10;후렴구 가사..." class="hidden w-full flex-1 min-h-[220px] bg-studio-bg border border-amber-500/40 rounded-xl p-3.5 text-sm text-gray-100 leading-7 focus:outline-none focus:border-amber-400 resize-y"></textarea>
+            <textarea id="edit-song-lyrics" rows="10" placeholder="[Verse 1]&#10;가사를 입력하세요...&#10;&#10;[Chorus]&#10;후렴구 가사..." class="hidden w-full flex-1 min-h-[220px] bg-studio-bg border border-amber-500/40 rounded-xl p-4 text-[15px] text-gray-100 leading-8 focus:outline-none focus:border-amber-400 resize-y"></textarea>
+          </div>
+        </section>
+
+        <!-- SECTION 5: SHEET MUSIC PDF SPACE (악보 PDF 게시 공간) -->
+        <section class="rounded-2xl bg-studio-panel border border-white/10 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <i data-lucide="file-music" class="w-5 h-5 text-emerald-400"></i>
+                <span>악보 (Sheet Music PDF)</span>
+                <span id="sheet-count-badge" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-xs font-semibold">0</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-400 mt-0.5">파트별 악보(PDF)를 올려 합주 시 바로 미리보거나 다운로드할 수 있습니다.</p>
+            </div>
+          </div>
+
+          <!-- Admin Sheet PDF Upload Box (Visible in Admin Mode) -->
+          <div id="admin-sheet-upload-box" class="hidden rounded-xl border border-dashed border-emerald-500/40 bg-emerald-500/5 p-4 space-y-3 transition-colors">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="file-up" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-emerald-300">악보 PDF 업로드 / 드래그 앤 드롭 (관리자 전용)</p>
+                  <p class="text-xs text-gray-400 mt-0.5">파트를 고른 뒤 PDF 파일을 선택하거나 끌어다 놓으세요.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <select id="sheet-part-select" class="bg-studio-bg border border-white/15 rounded-lg px-3 py-2 text-xs sm:text-sm text-gray-100 focus:outline-none focus:border-emerald-400">
+                  <option value="풀 스코어">풀 스코어 (Full Score)</option>
+                  <option value="일렉 기타 (TAB)">일렉 기타 (TAB)</option>
+                  <option value="베이스">베이스 (Bass)</option>
+                  <option value="드럼">드럼 (Drums)</option>
+                  <option value="보컬 / 멜로디">보컬 / 멜로디</option>
+                  <option value="건반 / 신스">건반 / 신스</option>
+                </select>
+                <input id="sheet-title-input" type="text" placeholder="악보 제목 (선택, 예: v2 수정본)" class="bg-studio-bg border border-white/15 rounded-lg px-3 py-2 text-xs sm:text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-emerald-400 w-44 sm:w-48" />
+                <input id="sheet-file-input" type="file" accept="application/pdf,.pdf" class="hidden" />
+                <label id="btn-trigger-sheet-upload" for="sheet-file-input" class="cursor-pointer px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                  <i data-lucide="file-plus" class="w-4 h-4"></i>
+                  <span>PDF 파일 선택</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- External PDF URL / Vercel /scores/ Fallback -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2.5 border-t border-white/10">
+              <input id="sheet-url-input" type="text" placeholder="또는 외부 PDF 링크 / Vercel 내 /scores/파일명.pdf 입력" class="flex-1 bg-studio-bg border border-white/15 rounded-lg px-3 py-2 text-xs sm:text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-emerald-400" />
+              <button id="btn-apply-sheet-url" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold shrink-0 transition">링크로 악보 연결</button>
+            </div>
+            <div id="sheet-upload-error" class="hidden rounded-lg bg-red-500/10 border border-red-500/30 px-3 py-2 text-xs text-red-300 leading-relaxed"></div>
+          </div>
+
+          <!-- Sheet Upload Progress Bar -->
+          <div id="sheet-upload-progress-wrap" class="hidden space-y-1">
+            <div class="flex justify-between text-xs text-emerald-300 font-mono">
+              <span id="sheet-upload-status-text">악보 PDF 업로드 중...</span>
+              <span id="sheet-upload-percent">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div id="sheet-upload-bar" class="h-full bg-emerald-500 transition-all duration-150" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Uploaded Sheets Grid -->
+          <div id="sheets-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+          <!-- Inline PDF Preview Drawer -->
+          <div id="sheet-preview-wrap" class="hidden rounded-xl bg-studio-bg border border-emerald-500/35 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="sheet-preview-part" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-semibold shrink-0">풀 스코어</span>
+                <span id="sheet-preview-title" class="text-sm font-bold text-white truncate">악보 미리보기</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a id="sheet-preview-newtab" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-gray-200 flex items-center gap-1 transition">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>새 창</span>
+                </a>
+                <button id="btn-close-sheet-preview" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-gray-300 transition">닫기</button>
+              </div>
+            </div>
+            <iframe id="sheet-preview-frame" title="악보 PDF 미리보기" class="w-full h-[520px] rounded-lg border border-white/10 bg-white"></iframe>
           </div>
         </section>
 
@@ -468,7 +556,7 @@
             <div>
               <h3 class="text-sm font-bold text-white flex items-center gap-2">
                 <i data-lucide="message-square-plus" class="w-4 h-4 text-sky-400"></i>
-                <span>멤버 종합 제안 &amp; 댓글란</span>
+                <span class="text-base sm:text-lg">멤버 종합 제안 &amp; 댓글란</span>
                 <span id="comment-count-badge" class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono text-[11px]">0</span>
               </h3>
               <p class="text-xs text-gray-400 mt-0.5">재생 바 구간 메모와 별개로 곡 전체의 방향성, 분위기, 합주 아이디어를 자유롭게 제안하세요.</p>
@@ -488,7 +576,7 @@
                 <option value="칭찬/좋아요">칭찬/좋아요</option>
               </select>
             </div>
-            <textarea id="comment-input" rows="2" placeholder="곡 전체에 대한 피드백이나 아이디어를 남겨주세요..." class="w-full bg-studio-bg border border-white/10 rounded-lg px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-sky-400"></textarea>
+            <textarea id="comment-input" rows="2" placeholder="곡 전체에 대한 피드백이나 아이디어를 남겨주세요..." class="w-full bg-studio-bg border border-white/10 rounded-lg px-3.5 py-2.5 text-[15px] text-gray-100 placeholder-gray-500 focus:outline-none focus:border-sky-400"></textarea>
             <div class="flex justify-end">
               <button type="submit" class="px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-black font-bold text-xs flex items-center gap-1.5 transition">
                 <i data-lucide="send" class="w-3.5 h-3.5"></i>
@@ -1030,6 +1118,26 @@ service cloud.firestore {
       timelineMemoCount: document.getElementById("timeline-memo-count"),
       timelineMemosList: document.getElementById("timeline-memos-list"),
 
+      sheetCountBadge: document.getElementById("sheet-count-badge"),
+      adminSheetUploadBox: document.getElementById("admin-sheet-upload-box"),
+      sheetPartSelect: document.getElementById("sheet-part-select"),
+      sheetTitleInput: document.getElementById("sheet-title-input"),
+      sheetFileInput: document.getElementById("sheet-file-input"),
+      sheetUrlInput: document.getElementById("sheet-url-input"),
+      btnApplySheetUrl: document.getElementById("btn-apply-sheet-url"),
+      sheetUploadError: document.getElementById("sheet-upload-error"),
+      sheetUploadProgressWrap: document.getElementById("sheet-upload-progress-wrap"),
+      sheetUploadStatusText: document.getElementById("sheet-upload-status-text"),
+      sheetUploadPercent: document.getElementById("sheet-upload-percent"),
+      sheetUploadBar: document.getElementById("sheet-upload-bar"),
+      sheetsList: document.getElementById("sheets-list"),
+      sheetPreviewWrap: document.getElementById("sheet-preview-wrap"),
+      sheetPreviewPart: document.getElementById("sheet-preview-part"),
+      sheetPreviewTitle: document.getElementById("sheet-preview-title"),
+      sheetPreviewNewtab: document.getElementById("sheet-preview-newtab"),
+      btnCloseSheetPreview: document.getElementById("btn-close-sheet-preview"),
+      sheetPreviewFrame: document.getElementById("sheet-preview-frame"),
+
       songDescView: document.getElementById("song-desc-view"),
       editSongDesc: document.getElementById("edit-song-desc"),
       descEditBadge: document.getElementById("desc-edit-badge"),
@@ -1317,7 +1425,7 @@ service cloud.firestore {
           if (typeof cleanSong.audioUrl === "string" && cleanSong.audioUrl.startsWith("blob:")) {
             cleanSong.audioUrl = song.cloudAudioUrl || "";
           }
-          await setDoc(doc(db, "band_songs", song.id), cleanSong);
+          await setDoc(doc(db, "band_songs", song.id), cleanSong, { merge: true });
         } catch (err) {
           console.warn("Firestore save failed, kept locally:", err);
           updateSyncUI(false, err.message || "Firestore 쓰기 권한 필요");
@@ -1471,15 +1579,16 @@ service cloud.firestore {
                 : "bg-transparent border-transparent hover:bg-white/5 text-gray-300"
             }">
               ${canDrag ? `<span class="text-gray-500 group-hover:text-amber-400 mt-0.5 select-none text-xs leading-none shrink-0" title="드래그해 순서 변경">⋮⋮</span>` : ""}
-              <span class="font-mono text-xs font-bold mt-0.5 shrink-0 ${isActive ? "text-amber-400" : "text-gray-500 group-hover:text-gray-300"}">${num}</span>
+              <span class="font-mono text-xs font-bold mt-1 shrink-0 ${isActive ? "text-amber-400" : "text-gray-500 group-hover:text-gray-300"}">${num}</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1">
-                  <span class="text-xs font-bold truncate ${isActive ? "text-white" : "text-gray-200"}">${escapeHtml(song.title)}</span>
-                  ${hasCustomAudio ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="음원 업로드됨"></span>` : ""}
+                  <span class="text-sm font-bold truncate ${isActive ? "text-white" : "text-gray-100"}">${escapeHtml(song.title)}</span>
+                  ${hasCustomAudio ? `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="음원 업로드됨"></span>` : ""}
                 </div>
                 <div class="flex items-center justify-between gap-2 mt-1">
-                  <span class="text-[10px] font-mono text-gray-500 truncate">${escapeHtml(song.bpm || "-")} BPM · ${escapeHtml(song.key || "-")}</span>
-                  <div class="flex items-center gap-1.5 text-[10px] text-gray-500 shrink-0">
+                  <span class="text-[11px] font-mono text-gray-400 truncate">${escapeHtml(song.bpm || "-")} BPM · ${escapeHtml(song.key || "-")}</span>
+                  <div class="flex items-center gap-1.5 text-[11px] text-gray-400 shrink-0">
+                    ${(song.sheets || []).length > 0 ? `<span class="text-emerald-400/90">📄${song.sheets.length}</span>` : ""}
                     ${memoCount > 0 ? `<span class="text-amber-400/90">📌${memoCount}</span>` : ""}
                     ${commentCount > 0 ? `<span class="text-sky-400/90">💬${commentCount}</span>` : ""}
                   </div>
@@ -1551,6 +1660,7 @@ service cloud.firestore {
         el.adminAddTrackWrap.classList.remove("hidden");
         el.adminSongActions.classList.remove("hidden");
         el.adminAudioUploadBox.classList.remove("hidden");
+        el.adminSheetUploadBox.classList.remove("hidden");
         el.songTitleView.classList.add("hidden");
         el.songTitleEditWrap.classList.remove("hidden");
         el.songDescView.classList.add("hidden");
@@ -1567,6 +1677,7 @@ service cloud.firestore {
         el.adminAddTrackWrap.classList.add("hidden");
         el.adminSongActions.classList.add("hidden");
         el.adminAudioUploadBox.classList.add("hidden");
+        el.adminSheetUploadBox.classList.add("hidden");
         el.songTitleView.classList.remove("hidden");
         el.songTitleEditWrap.classList.add("hidden");
         el.songDescView.classList.remove("hidden");
@@ -1635,6 +1746,7 @@ service cloud.firestore {
       drawWaveform();
       renderMemoPins();
       renderTimelineMemos();
+      renderSheets();
       renderComments();
       renderAdminModeUI();
     }
@@ -1820,7 +1932,7 @@ service cloud.firestore {
                   }
                 </div>
               </div>
-              <p class="text-sm text-gray-200 leading-relaxed whitespace-pre-wrap">${escapeHtml(c.text)}</p>
+              <p class="text-[15px] text-gray-100 leading-relaxed whitespace-pre-wrap">${escapeHtml(c.text)}</p>
               <div class="flex items-center gap-2 pt-0.5">
                 <button type="button" data-like-comment="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-gray-300 flex items-center gap-1 transition">
                   <span>👍</span>
@@ -2358,6 +2470,275 @@ service cloud.firestore {
     });
 
     // =========================================================
+    // 11.5. SHEET MUSIC PDF MANAGEMENT
+    // =========================================================
+    function showSheetUploadError(msg) {
+      if (!msg) {
+        el.sheetUploadError.classList.add("hidden");
+        el.sheetUploadError.textContent = "";
+      } else {
+        el.sheetUploadError.classList.remove("hidden");
+        el.sheetUploadError.textContent = msg;
+      }
+    }
+
+    function normalizePdfShareUrl(rawUrl) {
+      const url = rawUrl.trim();
+      if (url.startsWith("/") || url.startsWith("./") || url.startsWith("scores/")) {
+        return url.startsWith("scores/") ? "/" + url : url;
+      }
+      if (url.includes("dropbox.com")) {
+        try {
+          const u = new URL(url);
+          u.searchParams.delete("dl");
+          u.searchParams.set("raw", "1");
+          return u.toString();
+        } catch (_) {
+          return url.replace(/[?&]dl=0/, "").concat(url.includes("?") ? "&raw=1" : "?raw=1");
+        }
+      }
+      const gdriveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (gdriveMatch && gdriveMatch[1]) {
+        return `https://drive.google.com/file/d/${gdriveMatch[1]}/preview`;
+      }
+      return url;
+    }
+
+    function renderSheets() {
+      const song = getActiveSong();
+      const sheets = song?.sheets || [];
+      el.sheetCountBadge.textContent = String(sheets.length);
+
+      if (sheets.length === 0) {
+        el.sheetsList.innerHTML = `
+          <div class="col-span-full py-6 text-center rounded-xl bg-studio-bg/50 border border-dashed border-white/10 text-sm text-gray-500">
+            등록된 악보 PDF가 없습니다. 관리자 모드에서 파트별 악보를 올려보세요.
+          </div>
+        `;
+        return;
+      }
+
+      el.sheetsList.innerHTML = sheets
+        .map((sheet) => {
+          return `
+            <div class="rounded-xl bg-studio-card border border-white/10 p-4 flex items-center justify-between gap-3 hover:border-emerald-500/35 transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="file-text" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 text-xs font-semibold shrink-0">${escapeHtml(sheet.part || "악보")}</span>
+                    <span class="text-xs text-gray-500">${formatRelativeDate(sheet.uploadedAt)}</span>
+                  </div>
+                  <p class="text-sm font-bold text-white truncate mt-1">${escapeHtml(sheet.title || sheet.fileName || "악보.pdf")}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-preview-sheet="${escapeHtml(sheet.id)}" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold transition">미리보기</button>
+                <a href="${escapeHtml(sheet.url)}" target="_blank" rel="noopener noreferrer" download="${escapeHtml(sheet.fileName || "score.pdf")}" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition" title="새 탭 / 다운로드">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                </a>
+                ${
+                  state.isAdmin
+                    ? `<button type="button" data-delete-sheet="${escapeHtml(sheet.id)}" class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/25 text-red-400 transition" title="악보 삭제"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
+                    : ""
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      el.sheetsList.querySelectorAll("[data-preview-sheet]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-preview-sheet");
+          const target = (getActiveSong()?.sheets || []).find((s) => s.id === id);
+          if (!target) return;
+          el.sheetPreviewPart.textContent = target.part || "악보";
+          el.sheetPreviewTitle.textContent = target.title || target.fileName || "악보 미리보기";
+          el.sheetPreviewNewtab.href = target.url;
+          el.sheetPreviewFrame.src = target.url;
+          el.sheetPreviewWrap.classList.remove("hidden");
+          el.sheetPreviewWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      el.sheetsList.querySelectorAll("[data-delete-sheet]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const song = getActiveSong();
+          const id = btn.getAttribute("data-delete-sheet");
+          if (!song) return;
+          song.sheets = (song.sheets || []).filter((s) => s.id !== id);
+          el.sheetPreviewWrap.classList.add("hidden");
+          el.sheetPreviewFrame.src = "about:blank";
+          await persistSong(song);
+          renderSidebar();
+          renderSheets();
+          showToast("악보가 삭제되었습니다.", "info");
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    el.btnCloseSheetPreview.addEventListener("click", () => {
+      el.sheetPreviewWrap.classList.add("hidden");
+      el.sheetPreviewFrame.src = "about:blank";
+    });
+
+    async function handleSheetPdfUpload(file) {
+      const song = getActiveSong();
+      if (!file || !song) return;
+      showSheetUploadError("");
+
+      const part = el.sheetPartSelect.value;
+      const customTitle = el.sheetTitleInput.value.trim();
+      const displayTitle = customTitle || file.name.replace(/\.pdf$/i, "");
+
+      const saveSheetRecord = async (url) => {
+        song.sheets = song.sheets || [];
+        song.sheets.push({
+          id: `sh-${Date.now()}`,
+          part,
+          title: displayTitle,
+          fileName: file.name,
+          url,
+          uploadedAt: Date.now()
+        });
+        el.sheetTitleInput.value = "";
+        await persistSong(song);
+        renderSidebar();
+        renderSheets();
+      };
+
+      if (storage && firebaseConnected && fbStorageMod) {
+        try {
+          const { ref: storageRef, uploadBytesResumable, getDownloadURL } = fbStorageMod;
+          el.sheetUploadProgressWrap.classList.remove("hidden");
+          el.sheetUploadStatusText.textContent = "Firebase Storage에 악보 PDF 업로드 중...";
+          el.sheetUploadPercent.textContent = "0%";
+          el.sheetUploadBar.style.width = "0%";
+
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const path = `band_scores/${song.id}_${Date.now()}_${safeName}`;
+          const fileRef = storageRef(storage, path);
+          const uploadTask = uploadBytesResumable(fileRef, file);
+
+          let progressed = false;
+          const stallTimer = setTimeout(async () => {
+            if (!progressed) {
+              try { uploadTask.cancel(); } catch (_) {}
+              el.sheetUploadProgressWrap.classList.add("hidden");
+              if (file.size <= 650 * 1024) {
+                const dataUrl = await readFileAsDataUrl(file);
+                await saveSheetRecord(dataUrl);
+                showToast("악보 PDF가 Firestore에 직접 저장되어 멤버들과 공유됩니다!", "success");
+              } else {
+                showSheetUploadError("Firebase Storage 응답이 지연되었습니다. Storage가 활성화되어 있는지 확인하거나, 650KB 이하 PDF 또는 '/scores/파일명.pdf' 링크를 사용해주세요.");
+              }
+            }
+          }, 10000);
+
+          uploadTask.on(
+            "state_changed",
+            (snap) => {
+              if (snap.bytesTransferred > 0) progressed = true;
+              const pct = snap.totalBytes > 0 ? Math.round((snap.bytesTransferred / snap.totalBytes) * 100) : 0;
+              el.sheetUploadPercent.textContent = `${pct}%`;
+              el.sheetUploadBar.style.width = `${pct}%`;
+            },
+            async (err) => {
+              clearTimeout(stallTimer);
+              el.sheetUploadProgressWrap.classList.add("hidden");
+              if (file.size <= 650 * 1024) {
+                const dataUrl = await readFileAsDataUrl(file);
+                await saveSheetRecord(dataUrl);
+                showToast("Storage 대신 Firestore에 직접 저장되어 멤버들과 공유됩니다!", "success");
+                return;
+              }
+              showSheetUploadError(`Firebase Storage 업로드 실패 (${err?.code || err?.message}). 650KB 이하 PDF를 올리거나 아래 링크 입력란을 이용해주세요.`);
+            },
+            async () => {
+              clearTimeout(stallTimer);
+              const downloadUrl = await getDownloadURL(uploadTask.snapshot.ref);
+              await saveSheetRecord(downloadUrl);
+              el.sheetUploadProgressWrap.classList.add("hidden");
+              showToast(`"${displayTitle}" 악보 PDF가 업로드되어 공유되었습니다!`, "success");
+            }
+          );
+          return;
+        } catch (err) {
+          el.sheetUploadProgressWrap.classList.add("hidden");
+        }
+      }
+
+      // Local / Firestore direct fallback
+      if (file.size <= 650 * 1024) {
+        const dataUrl = await readFileAsDataUrl(file);
+        await saveSheetRecord(dataUrl);
+        showToast(`"${displayTitle}" 악보가 저장되었습니다!`, "success");
+      } else {
+        const blobUrl = URL.createObjectURL(file);
+        await saveSheetRecord(blobUrl);
+        showSheetUploadError("650KB 초과 PDF는 Firebase Storage가 없으면 현재 브라우저에서만 열립니다. 멤버 공유를 위해 Vercel '/scores/파일명.pdf' 또는 외부 링크를 권장합니다.");
+      }
+    }
+
+    el.sheetFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (file) await handleSheetPdfUpload(file);
+      el.sheetFileInput.value = "";
+    });
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      el.adminSheetUploadBox.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.adminSheetUploadBox.classList.add("border-emerald-400", "bg-emerald-500/15");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      el.adminSheetUploadBox.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.adminSheetUploadBox.classList.remove("border-emerald-400", "bg-emerald-500/15");
+      });
+    });
+    el.adminSheetUploadBox.addEventListener("drop", async (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) await handleSheetPdfUpload(file);
+    });
+
+    el.btnApplySheetUrl.addEventListener("click", async () => {
+      const song = getActiveSong();
+      const raw = el.sheetUrlInput.value.trim();
+      if (!song || !raw) {
+        showToast("연결할 PDF 링크를 입력해주세요.", "error");
+        return;
+      }
+      const normalized = normalizePdfShareUrl(raw);
+      const part = el.sheetPartSelect.value;
+      const customTitle = el.sheetTitleInput.value.trim() || `${part} 악보`;
+      song.sheets = song.sheets || [];
+      song.sheets.push({
+        id: `sh-${Date.now()}`,
+        part,
+        title: customTitle,
+        fileName: `${customTitle}.pdf`,
+        url: normalized,
+        uploadedAt: Date.now()
+      });
+      el.sheetUrlInput.value = "";
+      el.sheetTitleInput.value = "";
+      showSheetUploadError("");
+      await persistSong(song);
+      renderSidebar();
+      renderSheets();
+      showToast("악보 PDF 링크가 연결되어 멤버들과 공유됩니다!", "success");
+    });
+
+    // =========================================================
     // 12. GENERAL COMMENTS SECTION
     // =========================================================
     el.commentForm.addEventListener("submit", async (e) => {
@@ -2528,6 +2909,8 @@ service cloud.firestore {
       if (state.activeSongId === songId) return;
       stopVoiceRecordingIfActive();
       el.memoComposerPanel.classList.add("hidden");
+      el.sheetPreviewWrap.classList.add("hidden");
+      el.sheetPreviewFrame.src = "about:blank";
       state.activeSongId = songId;
       renderSidebar();
       renderActiveSong(true);
